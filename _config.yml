@@ -1,4 +1,34 @@
-theme: minima
-title: Title derived from Jekyll?
+remote_theme: "mmistakes/minimal-mistakes"
+minimal_mistakes_skin: "default"
+
+plugins:
+  - jekyll-feed
+  - jekyll-include-cache
+  - jekyll-paginate
+  - jekyll-remote-theme
+
+paginate: 5
+paginate_path: /page:num/
+
+author:
+  name: Braden-Luancing
+  bio: "SWE | GameDev | Musician | Artist"
+
 description: Summary of my dev work and my art.
-author: Braden-Luancing
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      share: true
+      related: true
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: true
