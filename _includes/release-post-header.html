@@ -1,0 +1,17 @@
+{% comment %} Shown at the top of a blog post that has `release: <id>` in its front matter. {% endcomment %}
+{% assign r = site.data.releases | where: "id", page.release | first %}
+{% if r %}
+  {% assign project = site.music | where: "slug", r.project | first %}
+  <aside class="release-box">
+    <p class="release-box__label">
+      Release writeup: <strong>{{ r.title }}</strong>
+      {% if project %}by <a href="{{ project.url | relative_url }}#release-{{ r.id }}">{{ project.title }}</a>{% endif %}
+      &middot; <time datetime="{{ r.date | date_to_xmlschema }}">{{ r.date | date: "%B %-d, %Y" }}</time>
+    </p>
+    {% include bandcamp-player.html release=r %}
+    <p class="release__links">
+      {% if r.bandcamp.url %}<a class="btn btn--small btn--inverse" href="{{ r.bandcamp.url }}"><i class="fab fa-bandcamp" aria-hidden="true"></i> Bandcamp</a>{% endif %}
+      {% if r.spotify and r.spotify != "" %}<a class="btn btn--small btn--inverse" href="{{ r.spotify }}"><i class="fab fa-spotify" aria-hidden="true"></i> Spotify</a>{% endif %}
+    </p>
+  </aside>
+{% endif %}

@@ -1,0 +1,20 @@
+{% assign project = include.project %}
+{% assign teaser = project.header.teaser | default: site.teaser %}
+<div class="grid__item project-card">
+  <article class="archive__item" itemscope itemtype="https://schema.org/MusicGroup">
+    {% if project.logo %}
+      <a class="archive__item-teaser music-logo music-logo--card" href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ project.logo | relative_url }}" alt="" itemprop="logo">
+      </a>
+    {% elsif teaser %}
+      <a class="archive__item-teaser" href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ teaser | relative_url }}" alt="">
+      </a>
+    {% endif %}
+    <h2 class="archive__item-title no_toc" itemprop="name">
+      <a href="{{ project.url | relative_url }}" rel="permalink">{{ project.title }}</a>
+    </h2>
+    {% if project.role %}<p class="project-card__types"><span class="project-card__type">{{ project.role }}</span></p>{% endif %}
+    {% if project.excerpt %}<p class="archive__item-excerpt" itemprop="description">{{ project.excerpt | markdownify | strip_html | truncate: 160 }}</p>{% endif %}
+  </article>
+</div>

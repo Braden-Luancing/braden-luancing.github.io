@@ -1,0 +1,24 @@
+{% comment %}
+  Releases, newest first.
+  Usage: {% include release-list.html %}                       all projects
+         {% include release-list.html project="void-deliverance" %}
+         {% include release-list.html limit=5 %}
+{% endcomment %}
+{% if include.project %}
+  {% assign releases = site.data.releases | where: "project", include.project %}
+  {% assign show_project = false %}
+{% else %}
+  {% assign releases = site.data.releases %}
+  {% assign show_project = true %}
+{% endif %}
+{% assign releases = releases | sort: "date" | reverse %}
+{% assign release_limit = include.limit | default: releases.size %}
+{% if releases.size > 0 %}
+<div class="release-list">
+  {% for r in releases limit: release_limit %}
+    {% include release-item.html release=r show_project=show_project %}
+  {% endfor %}
+</div>
+{% else %}
+<p>No releases yet.</p>
+{% endif %}

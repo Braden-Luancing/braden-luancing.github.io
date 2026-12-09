@@ -1,0 +1,23 @@
+{% comment %}
+  Official Bandcamp player for one release from _data/releases.yml.
+  Usage: {% include bandcamp-player.html release=r %}
+  Change the look of every player here.
+{% endcomment %}
+{% assign r = include.release %}
+{% if r.embed %}
+  <div class="bandcamp-player">{{ r.embed }}</div>
+{% elsif r.bandcamp.id %}
+  {% assign bc_kind = r.bandcamp.kind | default: "track" %}
+  {% if bc_kind == "album" %}
+    {% assign bc_height = 472 %}
+    {% assign bc_tracklist = "true" %}
+  {% else %}
+    {% assign bc_height = 120 %}
+    {% assign bc_tracklist = "false" %}
+  {% endif %}
+  <div class="bandcamp-player">
+    <iframe style="border: 0; width: 100%; height: {{ bc_height }}px;"
+      src="https://bandcamp.com/EmbeddedPlayer/{{ bc_kind }}={{ r.bandcamp.id }}/size=large/bgcol=ffffff/linkcol=0687f5/tracklist={{ bc_tracklist }}/artwork=small/transparent=true/"
+      loading="lazy" title="{{ r.title | escape }} on Bandcamp" seamless><a href="{{ r.bandcamp.url }}">{{ r.title }}</a></iframe>
+  </div>
+{% endif %}

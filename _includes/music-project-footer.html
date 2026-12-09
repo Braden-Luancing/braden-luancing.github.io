@@ -1,0 +1,12 @@
+{% comment %} Appended to every page in the _music collection by _layouts/single.html. {% endcomment %}
+{% assign live_links = page.links | where_exp: "l", "l.url != ''" %}
+{% if live_links.size > 0 %}
+<p class="music-links">
+  {% for l in live_links %}
+    <a class="btn btn--inverse" href="{{ l.url }}">{% if l.icon %}<i class="{{ l.icon }}" aria-hidden="true"></i> {% endif %}{{ l.label }}</a>
+  {% endfor %}
+</p>
+{% endif %}
+
+<h2 id="releases">Releases</h2>
+{% include release-list.html project=page.slug %}

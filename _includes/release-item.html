@@ -1,0 +1,22 @@
+{% comment %}
+  One release. Usage: {% include release-item.html release=r show_project=true %}
+{% endcomment %}
+{% assign r = include.release %}
+{% assign project = site.music | where: "slug", r.project | first %}
+{% assign writeup = site.posts | where: "release", r.id | first %}
+<article class="release" id="release-{{ r.id }}">
+  <header class="release__header">
+    <h3 class="release__title no_toc">{{ r.title }}</h3>
+    <p class="release__meta">
+      <span class="release__type">{{ r.type | default: "release" | upcase }}</span>
+      {% if include.show_project and project %}<a href="{{ project.url | relative_url }}">{{ project.title }}</a> &middot;{% endif %}
+      <time datetime="{{ r.date | date_to_xmlschema }}">{{ r.date | date: "%B %-d, %Y" }}</time>
+    </p>
+  </header>
+  {% include bandcamp-player.html release=r %}
+  <p class="release__links">
+    {% if r.bandcamp.url %}<a class="btn btn--small btn--inverse" href="{{ r.bandcamp.url }}"><i class="fab fa-bandcamp" aria-hidden="true"></i> Bandcamp</a>{% endif %}
+    {% if r.spotify and r.spotify != "" %}<a class="btn btn--small btn--inverse" href="{{ r.spotify }}"><i class="fab fa-spotify" aria-hidden="true"></i> Spotify</a>{% endif %}
+    {% if writeup %}<a class="btn btn--small btn--primary" href="{{ writeup.url | relative_url }}">Read the writeup &rarr;</a>{% endif %}
+  </p>
+</article>

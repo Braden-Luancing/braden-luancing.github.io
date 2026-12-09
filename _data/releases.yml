@@ -1,0 +1,31 @@
+# Music releases, shown in the feed on /music/ and on each project's page.
+#
+#   id:       unique key; a blog post with `release: <id>` becomes this release's writeup
+#   project:  file name of the project in _music/ (without .md)
+#   type:     single | ep | album
+#   bandcamp: kind (track | album) and id come from the Bandcamp "Share / Embed" code,
+#             e.g. src=".../EmbeddedPlayer/track=1523968817/..." -> kind: track, id: 1523968817
+#   spotify:  optional link to the release on Spotify
+#   embed:    optional raw embed HTML; used as-is instead of the generated Bandcamp player
+
+- id: vd-writhe
+  project: void-deliverance
+  title: "Writhe"
+  date: 2025-08-29
+  type: single
+  bandcamp:
+    kind: track
+    id: 1523968817
+    url: "https://voiddeliverance.bandcamp.com/track/writhe"
+  spotify: ""
+
+- id: vd-cold-sweat
+  project: void-deliverance
+  title: "Cold Sweat"
+  date: 2025-01-03
+  type: single
+  bandcamp:
+    kind: track
+    id: 1443979183
+    url: "https://voiddeliverance.bandcamp.com/track/cold-sweat-2"
+  spotify: ""

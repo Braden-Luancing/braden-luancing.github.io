@@ -1,5 +1,40 @@
 ---
-layout: home
-title: Braden Luancing | Home
+layout: splash
+permalink: /
+hidden: true
+header:
+  image: /assets/images/banner_11-2026.jpg
+  image_description: "Braden Luancing banner"
+excerpt: "Games, software, music, and more."
+
+# Intro blurb (feature_row, image on the left)
+intro:
+  - image_path: /assets/images/bordin.jpg
+    alt: "Braden Luancing"
+    title: "Hi, I'm Braden."
+    excerpt: "I'm a software engineer with a deep love for video games and music. Always learning, always creating."
+    url: "/about/"
+    btn_label: "More about me"
+    btn_class: "btn--primary"
 ---
-<h2>Wowza!</h2>
+
+{% include feature_row id="intro" type="left" %}
+
+<section class="project-highlights">
+  <h2>Project Highlights</h2>
+  {% assign featured = site.projects | where: "featured", true | sort: "date" | reverse %}
+  <div class="entries-grid projects-grid">
+    {% include documents-collection.html entries=featured type="grid" %}
+  </div>
+  <p class="project-highlights__more">
+    <a href="{{ '/projects/' | relative_url }}" class="btn btn--inverse">All projects</a>
+  </p>
+</section>
+
+<h2>Latest post</h2>
+<div class="entries-list">
+  {% for post in site.posts limit: 1 %}
+    {% include archive-single.html type="list" %}
+  {% endfor %}
+</div>
+<a href="{{ '/blog/' | relative_url }}" class="btn btn--inverse">All posts</a>

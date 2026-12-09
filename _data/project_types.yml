@@ -1,0 +1,8 @@
+# Project categories used for the Projects page filter and card labels.
+# `value` is what goes in a project's `project_type` front matter list.
+- value: game
+  label: "Games"
+  singular: "Game"
+- value: software
+  label: "Software"
+  singular: "Software"

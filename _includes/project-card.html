@@ -1,0 +1,24 @@
+{% assign project = include.project %}
+{% assign teaser = project.header.teaser | default: site.teaser %}
+{% assign types = project.project_type | default: empty %}
+<div class="grid__item project-card" data-types="{{ types | join: ' ' }}">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    {% if teaser %}
+      <a class="archive__item-teaser" href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ teaser | relative_url }}" alt="">
+      </a>
+    {% endif %}
+    <h2 class="archive__item-title no_toc" itemprop="headline">
+      <a href="{{ project.url | relative_url }}" rel="permalink">{{ project.title }}</a>
+    </h2>
+    {% if types.size > 0 %}
+      <p class="project-card__types">
+        {% for t in types %}
+          {% assign info = site.data.project_types | where: "value", t | first %}
+          <span class="project-card__type">{{ info.singular | default: t }}</span>
+        {% endfor %}
+      </p>
+    {% endif %}
+    {% if project.excerpt %}<p class="archive__item-excerpt" itemprop="description">{{ project.excerpt | markdownify | strip_html | truncate: 160 }}</p>{% endif %}
+  </article>
+</div>

@@ -1,0 +1,230 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+search: false
+---
+
+@charset "utf-8";
+
+/* Fonts (loaded in _includes/head/custom.html):
+   - body/paragraph text keeps the theme's system sans-serif stack
+   - Marcellus for headings and UI text (nav, buttons, meta, sidebar)
+   - Cinzel for display text (site title, page titles); see overrides below */
+$global-font-family: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+$sans-serif: "Marcellus", Georgia, serif;
+$sans-serif-narrow: $sans-serif;
+$header-font-family: $sans-serif;
+$display-font-family: "Cinzel", Georgia, serif;
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-mistakes"; // main partials
+
+/* Banner hero: cap the height and crop (rather than squash) the image to fit */
+.page__hero-image {
+  height: 200px;
+  object-fit: cover;
+  object-position: center;
+
+  @include breakpoint($medium) {
+    height: 280px;
+  }
+}
+
+/* Pages with `classes: [wide, no-sidebar]`: drop the space the theme reserves for the left sidebar */
+.no-sidebar .page {
+  @include breakpoint($large) {
+    float: none;
+    width: 100%;
+  }
+}
+
+/* Projects page: CSS grid instead of the theme's float grid so hidden (filtered) cards leave no gaps */
+.project-filters {
+  margin-bottom: 1.5em;
+
+  .btn {
+    margin: 0 0.5em 0.5em 0;
+  }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5em;
+
+  .grid__item {
+    float: none;
+    width: auto;
+    margin: 0;
+    clear: none;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .archive__item-teaser {
+    display: block;
+  }
+}
+
+/* Home page: centered Project Highlights */
+.project-highlights {
+  text-align: center;
+
+  h2 {
+    border-bottom: none;
+  }
+
+  .projects-grid {
+    /* auto-fit + a capped column width lets justify-content center the cards */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 300px));
+    justify-content: center;
+  }
+
+  .grid__item {
+    text-align: left; /* keep card text readable */
+  }
+
+  &__more {
+    margin-top: 1.5em;
+  }
+}
+
+.project-card__types {
+  margin: 0.25em 0 0.5em;
+}
+
+.project-card__type {
+  display: inline-block;
+  margin-right: 0.4em;
+  padding: 0.1em 0.6em;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-family: $sans-serif;
+  font-size: $type-size-7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Music: band/project logos (front matter `logo:` in _music/*.md) */
+.music-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
+
+/* On cards the logo fits inside the teaser box without cropping */
+.music-logo--card {
+  height: 200px;
+  padding: 1em;
+
+  img {
+    width: auto;
+    max-height: 100%;
+  }
+}
+
+.music-logo--page {
+  margin: 0 0 1.5em;
+
+  img {
+    max-height: 240px;
+  }
+}
+
+/* Typography: Cinzel for display titles, Marcellus elsewhere (see variables at top) */
+.site-title,
+.page__title,
+.page__content h1 {
+  font-family: $display-font-family;
+  font-weight: 700;
+}
+
+/* Marcellus ships in a single (regular) weight: avoid browser-faked bold */
+h2, h3, h4, h5, h6,
+.archive__item-title,
+.sidebar .author__name,
+.page__content dt,
+.btn {
+  font-weight: 400;
+}
+
+/* Typed text in form fields stays in the body font */
+input,
+select,
+textarea {
+  font-family: $global-font-family;
+}
+
+/* Music: release feed (_includes/release-list.html) and release box on writeup posts */
+.release-list {
+  margin-bottom: 2em;
+}
+
+.release {
+  margin-bottom: 2em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid $border-color;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.release__title {
+  margin: 0 0 0.25em;
+}
+
+.release__meta {
+  margin: 0 0 0.75em;
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+  color: $muted-text-color;
+}
+
+.release__type {
+  display: inline-block;
+  margin-right: 0.5em;
+  padding: 0.1em 0.5em;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+}
+
+.bandcamp-player iframe {
+  display: block;
+  max-width: 100%;
+}
+
+.release__links,
+.music-links {
+  margin-top: 0.75em;
+
+  .btn {
+    margin: 0 0.5em 0.5em 0;
+  }
+}
+
+.release-box {
+  margin-bottom: 2em;
+  padding: 1em;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background: mix(#fff, $background-color, 20%);
+
+  .release-box__label {
+    margin-top: 0;
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+  }
+
+  .release__links {
+    margin-bottom: 0;
+  }
+}
