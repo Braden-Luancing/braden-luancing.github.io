@@ -1,0 +1,43 @@
+{% comment %}
+  Blog writeups linked to a project or release.
+  A post links itself with front matter `project: <slug>` or `release: <id>` (one value or a list).
+
+  Usage: {% include writeups.html kind="project" id=page.slug mode="list" placeholder=true heading="Writeups" %}
+         {% include writeups.html kind="release" id=r.id mode="button" more_url="/music/band/#release-x" %}
+
+  kind         "project" | "release"  (the post front matter key to match)
+  id           project slug or release id
+  mode         "list"   every writeup, newest first
+               "button" a button for the newest writeup, plus "+N more" linking to more_url
+  placeholder  show the "coming soon" message when there are no writeups yet
+  opt_out      true hides the placeholder (from `writeup: false` on the project or release)
+  heading      optional heading above the list
+{% endcomment %}
+{% assign wu_posts = site.posts | where: include.kind, include.id %}
+{% if wu_posts.size > 0 %}
+  {% if include.mode == "button" %}
+    {% assign wu_latest = wu_posts | first %}
+    <a class="btn btn--small btn--primary" href="{{ wu_latest.url | relative_url }}">Read the writeup &rarr;</a>
+    {% if wu_posts.size > 1 and include.more_url %}
+      {% assign wu_more = wu_posts.size | minus: 1 %}
+      <a class="writeups__more" href="{{ include.more_url }}">+{{ wu_more }} more</a>
+    {% endif %}
+  {% else %}
+    <section class="writeups">
+      {% if include.heading %}<h2 class="writeups__heading" id="writeups">{{ include.heading }}</h2>{% endif %}
+      <ul class="writeups__list">
+        {% for p in wu_posts %}
+          <li>
+            <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+            <time class="writeups__date" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%B %-d, %Y" }}</time>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% elsif include.placeholder and include.opt_out != true %}
+  <section class="writeups">
+    {% if include.heading %}<h2 class="writeups__heading" id="writeups">{{ include.heading }}</h2>{% endif %}
+    <p class="writeups__placeholder">Blog post about this coming soon! Check back here later.</p>
+  </section>
+{% endif %}

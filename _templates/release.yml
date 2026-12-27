@@ -1,0 +1,13 @@
+# Music release: paste the entry below into _data/releases.yml (order doesn't matter, lists sort by date).
+
+- id: vd-song-title               # unique; the writeup post points at this
+  project: void-deliverance       # filename in _music/ without .md
+  title: "Song Title"
+  date: 2026-01-31                # release date, YYYY-MM-DD
+  type: single                    # single | ep | album
+  bandcamp:
+    kind: track                   # track | album
+    id: 0000000000                # Bandcamp: Share / Embed > Embed this track, the number after track= or album=
+    url: "https://voiddeliverance.bandcamp.com/track/song-title"
+  spotify: ""                     # leave empty to hide the button
+  # writeup: false                # uncomment to hide the "coming soon" note if you won't write one

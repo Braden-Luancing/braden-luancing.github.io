@@ -1,0 +1,14 @@
+{%- comment -%}
+Inline image for writeups. Only src is required, but please write an alt too.
+  {% raw %}{% include image.html src="games/shot.png" alt="What it shows" caption="Optional" size="small" %}{% endraw %}
+  src:     path inside assets/images/ (upper/lower case must match the filename exactly)
+  caption: optional, Markdown allowed
+  size:    optional, small | medium (default: up to full text width)
+{%- endcomment -%}
+{%- assign img_url = include.src | prepend: "/assets/images/" | relative_url -%}
+<figure class="post-image{% if include.size == "small" or include.size == "medium" %} post-image--{{ include.size }}{% endif %}">
+  <a href="{{ img_url }}" class="image-popup"{% if include.caption %} title="{{ include.caption | markdownify | strip_html | strip | escape_once }}"{% endif %}><img src="{{ img_url }}" alt="{{ include.alt | escape_once }}"></a>
+  {%- if include.caption %}
+  <figcaption>{{ include.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>
+  {%- endif %}
+</figure>

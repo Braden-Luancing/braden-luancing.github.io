@@ -50,6 +50,7 @@ layout: default
           </aside>
         {% endif %}
         {% if page.release %}{% include release-post-header.html %}{% endif %}
+        {% if page.project and page.collection == "posts" %}{% include project-post-header.html %}{% endif %}
         {% if page.collection == "music" and page.logo %}
           {% assign logo_alt = page.title | append: " logo" %}
           {% if page.logo_alt %}{% assign logo_alt = page.logo_alt %}{% endif %}
@@ -57,8 +58,19 @@ layout: default
             <img src="{{ page.logo | relative_url }}" alt="{{ logo_alt | escape }}">
           </figure>
         {% endif %}
+        {% if page.collection == "projects" and page.status %}<p class="project-status-line">{% include project-status.html status=page.status %}</p>{% endif %}
+        {% if page.collection == "projects" and page.header.teaser %}
+          {% assign teaser_alt = page.header.teaser_alt | default: page.title %}
+          <figure class="post-image project-teaser">
+            <img src="{{ page.header.teaser | relative_url }}" alt="{{ teaser_alt | escape }}">
+          </figure>
+        {% endif %}
         {{ content }}
         {% if page.collection == "music" %}{% include music-project-footer.html %}{% endif %}
+        {% if page.collection == "projects" %}
+          {% assign wu_opt_out = false %}{% if page.writeup == false %}{% assign wu_opt_out = true %}{% endif %}
+          {% include writeups.html kind="project" id=page.slug mode="list" placeholder=true opt_out=wu_opt_out heading="Writeups" %}
+        {% endif %}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 

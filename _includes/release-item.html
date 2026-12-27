@@ -1,9 +1,13 @@
 {% comment %}
-  One release. Usage: {% include release-item.html release=r show_project=true %}
+  One release. Usage: {% include release-item.html release=r show_project=true writeups="button" %}
+  writeups: "button" (newest writeup as a button, no placeholder; for feeds)
+            "list"   (every writeup, or the "coming soon" placeholder; for band pages)
 {% endcomment %}
 {% assign r = include.release %}
 {% assign project = site.music | where: "slug", r.project | first %}
-{% assign writeup = site.posts | where: "release", r.id | first %}
+{% assign wu_mode = include.writeups | default: "button" %}
+{% assign wu_opt_out = false %}{% if r.writeup == false %}{% assign wu_opt_out = true %}{% endif %}
+{% if project %}{% capture wu_more_url %}{{ project.url | relative_url }}#release-{{ r.id }}{% endcapture %}{% else %}{% assign wu_more_url = nil %}{% endif %}
 <article class="release" id="release-{{ r.id }}">
   <header class="release__header">
     <h3 class="release__title no_toc">{{ r.title }}</h3>
@@ -17,6 +21,7 @@
   <p class="release__links">
     {% if r.bandcamp.url %}<a class="btn btn--small btn--inverse" href="{{ r.bandcamp.url }}"><i class="fab fa-bandcamp" aria-hidden="true"></i> Bandcamp</a>{% endif %}
     {% if r.spotify and r.spotify != "" %}<a class="btn btn--small btn--inverse" href="{{ r.spotify }}"><i class="fab fa-spotify" aria-hidden="true"></i> Spotify</a>{% endif %}
-    {% if writeup %}<a class="btn btn--small btn--primary" href="{{ writeup.url | relative_url }}">Read the writeup &rarr;</a>{% endif %}
+    {% if wu_mode == "button" %}{% include writeups.html kind="release" id=r.id mode="button" more_url=wu_more_url %}{% endif %}
   </p>
+  {% if wu_mode == "list" %}{% include writeups.html kind="release" id=r.id mode="list" placeholder=true opt_out=wu_opt_out %}{% endif %}
 </article>

@@ -1,0 +1,15 @@
+# Project statuses shown as a badge on project cards and project pages.
+# `value` is what goes in a project's `status` front matter. No status = no badge.
+# `color` is a modifier class in assets/css/main.scss: active, done, or idle.
+- value: in-development
+  label: "In development"
+  icon: "fas fa-hammer"
+  color: active
+- value: complete
+  label: "Complete"
+  icon: "fas fa-check"
+  color: done
+- value: on-hold
+  label: "On hold"
+  icon: "fas fa-pause"
+  color: idle

@@ -3,6 +3,7 @@
   Usage: {% include release-list.html %}                       all projects
          {% include release-list.html project="void-deliverance" %}
          {% include release-list.html limit=5 %}
+         writeups="list" | "button" (default) is passed on to release-item.html
 {% endcomment %}
 {% if include.project %}
   {% assign releases = site.data.releases | where: "project", include.project %}
@@ -16,7 +17,7 @@
 {% if releases.size > 0 %}
 <div class="release-list">
   {% for r in releases limit: release_limit %}
-    {% include release-item.html release=r show_project=show_project %}
+    {% include release-item.html release=r show_project=show_project writeups=include.writeups %}
   {% endfor %}
 </div>
 {% else %}

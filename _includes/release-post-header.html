@@ -1,5 +1,7 @@
-{% comment %} Shown at the top of a blog post that has `release: <id>` in its front matter. {% endcomment %}
-{% assign r = site.data.releases | where: "id", page.release | first %}
+{% comment %} Shown at the top of a blog post that has `release: <id>` (or a list of ids) in its front matter. {% endcomment %}
+{% assign rp_ids = page.release | join: "," | split: "," %}
+{% for rp_id in rp_ids %}
+{% assign r = site.data.releases | where: "id", rp_id | first %}
 {% if r %}
   {% assign project = site.music | where: "slug", r.project | first %}
   <aside class="release-box">
@@ -15,3 +17,4 @@
     </p>
   </aside>
 {% endif %}
+{% endfor %}

@@ -1,0 +1,20 @@
+{% comment %} Shown at the top of a blog post that has `project: <slug>` (or a list of slugs) in its front matter. {% endcomment %}
+{% assign pp_ids = page.project | join: "," | split: "," %}
+{% for pp_id in pp_ids %}
+  {% assign pp = site.projects | where: "slug", pp_id | first %}
+  {% if pp %}
+    {% assign pp_teaser = pp.header.teaser %}
+    <aside class="release-box project-box">
+      {% if pp_teaser %}
+        <a class="project-box__teaser" href="{{ pp.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ pp_teaser | relative_url }}" alt="">
+        </a>
+      {% endif %}
+      <div class="project-box__body">
+        <p class="release-box__label">Writeup for: <strong><a href="{{ pp.url | relative_url }}">{{ pp.title }}</a></strong></p>
+        {% if pp.excerpt %}<p class="project-box__excerpt">{{ pp.excerpt | markdownify | strip_html | truncate: 160 }}</p>{% endif %}
+        <p class="release__links"><a class="btn btn--small btn--inverse" href="{{ pp.url | relative_url }}">View project &rarr;</a></p>
+      </div>
+    </aside>
+  {% endif %}
+{% endfor %}

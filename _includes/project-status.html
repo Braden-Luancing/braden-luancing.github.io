@@ -1,0 +1,5 @@
+{%- comment -%} Status badge. Usage: {% raw %}{% include project-status.html status=project.status %}{% endraw %} (values from _data/project_statuses.yml) {%- endcomment -%}
+{%- if include.status -%}
+{%- assign ps = site.data.project_statuses | where: "value", include.status | first -%}
+<span class="project-status project-status--{{ ps.color | default: 'idle' }}">{% if ps.icon %}<i class="{{ ps.icon }}" aria-hidden="true"></i> {% endif %}<span class="visually-hidden">Status: </span>{{ ps.label | default: include.status }}</span>
+{%- endif -%}

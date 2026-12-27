@@ -65,6 +65,19 @@ $display-font-family: "Cinzel", Georgia, serif;
   .archive__item-teaser {
     display: block;
   }
+
+  /* Uniform 16:9 teaser box: any image is scaled to fit whole, never cropped */
+  .archive__item-teaser:not(.music-logo) {
+    aspect-ratio: 16 / 9;
+    max-height: none; /* override the theme's 120px/200px cap */
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
 }
 
 /* Home page: centered Project Highlights */
@@ -104,6 +117,37 @@ $display-font-family: "Cinzel", Georgia, serif;
   font-size: $type-size-7;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+/* Project status badge (_includes/project-status.html, values in _data/project_statuses.yml) */
+.project-status {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border: 1px solid transparent;
+  border-radius: $border-radius;
+  font-family: $sans-serif;
+  font-size: $type-size-7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.project-status--active { background: #8a4b08; }
+.project-status--done { background: #2f6b3a; }
+.project-status--idle { background: #5a5a5a; }
+
+.project-status-line {
+  margin: 0 0 1em;
+}
+
+/* Teaser image at the top of a project page (scaling comes from .post-image) */
+.post-image.project-teaser {
+  margin: 0 auto 1.5em;
+
+  img {
+    max-height: 400px;
+  }
 }
 
 /* Music: band/project logos (front matter `logo:` in _music/*.md) */
@@ -226,5 +270,100 @@ textarea {
 
   .release__links {
     margin-bottom: 0;
+  }
+}
+
+/* Writeup backlink box on posts with `project:` front matter (shares .release-box styling) */
+.project-box {
+  display: flex;
+  gap: 1em;
+  align-items: flex-start;
+
+  .project-box__teaser {
+    flex: 0 0 120px;
+
+    img {
+      display: block;
+      width: 100%;
+      border-radius: $border-radius;
+    }
+  }
+
+  .project-box__body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .project-box__excerpt {
+    margin: 0 0 0.5em;
+    font-size: $type-size-6;
+  }
+}
+
+/* Writeups linked to a project or release (_includes/writeups.html) */
+.writeups {
+  margin-top: 1em;
+
+  .writeups__list {
+    margin: 0;
+    padding-left: 1.25em;
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+  }
+
+  .writeups__date {
+    margin-left: 0.5em;
+    color: $muted-text-color;
+  }
+}
+
+.writeups__placeholder {
+  margin: 0;
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+  font-style: italic;
+  color: $muted-text-color;
+}
+
+.writeups__more {
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+  vertical-align: middle;
+}
+
+/* Inline images in writeups (_includes/image.html) */
+.post-image {
+  flex-direction: column;
+  align-items: center;
+  margin: 2em auto;
+
+  > a {
+    max-width: 100%;
+  }
+
+  img {
+    display: block;
+    width: auto; /* never stretch past the image's real size */
+    max-width: 100%;
+    max-height: 600px;
+    margin: 0 auto;
+  }
+
+  figcaption {
+    margin: 0.5em 0 0;
+    text-align: center;
+  }
+}
+
+.post-image--small,
+.post-image--medium {
+  @include breakpoint($small) {
+    max-width: 75%;
+  }
+}
+
+.post-image--small {
+  @include breakpoint($small) {
+    max-width: 50%;
   }
 }

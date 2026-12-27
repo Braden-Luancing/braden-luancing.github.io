@@ -24,7 +24,9 @@ intro:
   <h2>Project Highlights</h2>
   {% assign featured = site.projects | where: "featured", true | sort: "date" | reverse %}
   <div class="entries-grid projects-grid">
-    {% include documents-collection.html entries=featured type="grid" %}
+    {% for p in featured %}
+      {% include project-card.html project=p %}
+    {% endfor %}
   </div>
   <p class="project-highlights__more">
     <a href="{{ '/projects/' | relative_url }}" class="btn btn--inverse">All projects</a>
