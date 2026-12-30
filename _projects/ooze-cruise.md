@@ -27,7 +27,7 @@ Jam, class, team, timeframe.
 
 ## Development
 
-## What I learned
+## Lessons learned
 
 [Play on itch.io](https://bordinpls.itch.io/ooze-cruise){: .btn .btn--primary}
 

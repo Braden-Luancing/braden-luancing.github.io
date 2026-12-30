@@ -2,7 +2,7 @@
 title: "Kutztown University Game"
 published: true   # draft: remove this line to publish (preview with `bundle exec jekyll serve --unpublished`)
 featured: true
-date: 2019-12-15
+date: 2020-5-15
 # writeup: false   # hide "Blog post coming soon" here. Blog posts link to this page with `project: <this file name>`
 project_type: [game]
 status: complete   # in-development, complete, or on-hold (values from _data/project_statuses.yml)
@@ -33,7 +33,7 @@ gallery:
     alt: "Kutztown University: The Game logo"
 ---
 
-Kutztown University: The Game was a 4 year student-led effort to recreate Kutztown University and its student experience as a video game. With stylized recreations of its campus buildings and award-winning landscaping, the KU Game provided a safe and colorful way for prospective and current students to get a feel for the campus. Student guides are scattered around the campus, ready to answer questions about the university and its programs, or share some student insider tips.
+Kutztown University: The Game was a 4-year student-led effort to recreate Kutztown University and its student experience as a video game. With stylized recreations of its campus buildings and award-winning landscaping, the KU Game provided a safe and colorful way for prospective and current students to get a feel for the campus. Student guides are scattered around the campus, ready to answer questions about the university and its programs, or share some student insider tips.
 
 While the KU Game never came to full fruition, it was the longest project I've ever contributed to, and it stands as the summary of my education and goals as a game developer.
 
@@ -55,7 +55,7 @@ The final version of the project landed on a bird's eye view 3D exploration game
 
 {% include image.html src="games/ku-game_outside.jpg" alt="Bird's eye view of the columned entrance to Old Main, with low-poly gardens and guides standing along the walkways" caption="The front of Old Main from above, with guides waiting to chat" size="medium" %}
 
-As players wander the campus, they will find guides that they can converse with. Guides offer information about the university and its programs in a RPG-like conversation tree.
+As players wander the campus, they will find guides that they can converse with. Guides offer information about the university and its programs in an RPG-like conversation tree.
 
 {% include image.html src="games/ku-game_conversation.PNG" alt="The player facing a guide outside Old Main, with a list of dialogue options to choose from" caption="Choosing a response while talking to a guide" size="medium" %}
 
@@ -67,17 +67,15 @@ One of the last features was a unique minigame that was representative of the di
 
 ## Development
 
-The game was developed in Unity engine, primarily by me.
+The game was developed in Unity engine, primarily by me. 6 other students contributed music, art, and programming at times.
 
-Music was composed by a music student, and some of the 2D art in the game created by an art student.
-
-Development took place over 4 years over multiple iterations, initially created as a 2D game then progressively morphing into the final 3D version. I used multiple courses as excuses to continually contribute features to the game. At times it enabled me to bring in students and friends to help add additional features and resolve bugs. 
+Development took place over 4 years over multiple iterations, initially created as a 2D game then progressively morphing into the final 3D version. I used multiple courses as excuses to continually contribute features to the game. At times it enabled me to bring in students to help add additional features and resolve bugs. 
 
 Modeling the university was a multi-faceted challenge. I took a number of reference photos and videos of every place of the exterior of the university that I could. I also took drone photos and videos to see rooftops and other parts of the buildings more clearly. I would then pull up satellite images of the campus, trace each segment of the outlines of the buildings to get their length, and recreate the buildings in Sketchup to their approximated dimensions. I would then sculpt and texture details onto the buildings using my previous reference photos and videos to recreate the buildings as best as I could. The result was a number of models that felt like they were realistic, albeit very approximated and stylized.
 
 {% include image.html src="games/ku-game_outside_low_angle.PNG" alt="Low-angle view of Old Main's brick facade, arched windows, and columned entrance" caption="The finished model of Old Main" size="medium" %}
 
-## What I learned
+## Lessons learned
 
 The project was a deeply educational experience in such a huge variety of areas for me. A significant amount of this project was learning-as-I-went. If I had an idea or feature that I wanted, it was up to me and me alone to figure out how to make it happen and execute it.
 
